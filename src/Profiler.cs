@@ -105,7 +105,14 @@ namespace KitsuneServerPerf
 
             foreach (string t in VanillaTargets)
             {
-                MethodInfo m = AccessTools.Method(t);
+                // AccessTools logs when a name does not resolve, and on game V3.5
+                // that log call throws: the TfpHarmony.dll the game ships still
+                // calls the removed Log.Error(string). An engine method a future
+                // version drops would take kperf down with it rather than being
+                // skipped the way the null check below intends.
+                MethodInfo m = null;
+                try { m = AccessTools.Method(t); }
+                catch (System.Exception) { }
                 if (m != null && !newStats.ContainsKey(m))
                 {
                     newStats[m] = new Stat { Name = t.Replace(':', '.') };

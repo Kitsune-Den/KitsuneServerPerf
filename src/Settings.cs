@@ -215,6 +215,6 @@ namespace KitsuneServerPerf
         private const string Prefix = "[KitsuneServerPerf] ";
         public static void Info(string msg) => Log.Out(Prefix + msg);
         public static void Warn(string msg) => Log.Warning(Prefix + msg);
-        public static void Error(string msg) => Log.Error(Prefix + msg);
+        public static void Error(string msg) => KLog.Error(Prefix + msg);
     }
 }
