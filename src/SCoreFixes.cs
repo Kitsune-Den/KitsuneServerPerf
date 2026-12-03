@@ -92,7 +92,13 @@ namespace KitsuneServerPerf
                 return "SCore's strafe LateUpdate patch not loaded";
             }
             MethodInfo check = Compat.FindAssembly("SCore")?.GetType("Configuration")?.GetMethod("CheckFeatureStatus", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(string), typeof(string), typeof(bool) }, null);
-            FieldInfo hash = AccessTools.Field(patch.DeclaringType.DeclaringType, "_strafeHash");
+            // Same reason as in Profiler: an SCore version that renamed this
+            // field is the ordinary case this method reports on, and on V3.5
+            // AccessTools would throw out of the logging instead of returning
+            // null.
+            FieldInfo hash = null;
+            try { hash = AccessTools.Field(patch.DeclaringType.DeclaringType, "_strafeHash"); }
+            catch (System.Exception) { }
             if (check == null || hash == null)
             {
                 return "this SCore version doesn't match what the filter expects";
